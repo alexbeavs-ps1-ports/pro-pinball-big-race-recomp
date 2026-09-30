@@ -5,6 +5,8 @@ id = "SLUS-01260"
 players = 1
 exe = "disc/SLUS_012.60"
 disc = "disc/Pro Pinball - Big Race USA (USA).cue"
+discs = ["disc/Pro Pinball - Big Race USA (USA).cue"]
+disc_serials = ["SLUS-01260"]
 load_address = "0x80024D54"
 entry_pc = "0x8007BAA8"
 text_size = "0x0007F000"
@@ -12,17 +14,20 @@ stack_base = "0x801FFFF0"
 
 [prepare_disc]
 out_dir = "disc"
-bin_name = "Pro Pinball - Big Race USA (USA).bin"
+bin_name = "Pro Pinball - Big Race USA (USA) (Track 01).bin"
 cue_name = "Pro Pinball - Big Race USA (USA).cue"
 boot_exe = "SLUS_012.60"
-known_sizes = [504572208]
+known_sizes = [102076800, 504572208]
 known_md5 = [
+  "270cfffaeb3ef0ac3389937c1fa17f80",
   "d54d1e223ce32d9c44fb306dac5ccc08",
 ]
 known_sha1 = [
+  "ea1c10b97c25666bd6b0e40d831ffe640e35478a",
   "f5eb79691f556042b12692896c99974a95b7fa9d",
 ]
 known_crc32 = [
+  "f4469fe6",
   "c94ca63f",
 ]
 
