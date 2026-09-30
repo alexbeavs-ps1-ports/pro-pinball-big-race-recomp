@@ -1,0 +1,27 @@
+[project]
+title = "Pro Pinball: Big Race USA"
+region = "USA"
+track = "recompilation"
+status = "source_prepared_unqualified"
+
+[retail_identity]
+disc_count = 1
+serials = ["SLUS-01260"]
+executable_paths = ["SLUS_012.60"]
+executable_sha256 = "12937438fdc9f605c34261d35b51c08119bcfb1d73479d4f145319fd66c7f955"
+load_address = "0x80024D54"
+entry_point = "0x8007BAA8"
+
+[bios]
+profile = "SCPH1001"
+sha256 = "71af94d1e47a68c11e8fdb9f8368040601514a42a5a399cda48c7d3bff1e99d3"
+
+[framework]
+name = "psxrecomp"
+qualification = "pending T168 and shared canaries"
+template_commit = "77fc84d18cd341ba0c0feb68a63f0904f8c467f0"
+
+[release]
+target_version = "v0.4.0"
+private_only = true
+profile_status = "CI training pending"

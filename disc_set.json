@@ -1,0 +1,18 @@
+{
+  "disc_count": 1,
+  "verdict": "single",
+  "differing_program_fields": [],
+  "warnings": [],
+  "discs": [
+    {
+      "index": 1,
+      "cue_name": "Pro Pinball - Big Race USA (USA).cue",
+      "cue_path": "disc/Pro Pinball - Big Race USA (USA).cue",
+      "serial": "SLUS-01260",
+      "boot_exe": "SLUS_012.60",
+      "entry_pc": "0x8007BAA8",
+      "track_count": 40,
+      "required_disc_fp": "6efe185986f992457676a1f015bc1efe9f0651bf89c1b8e83d36dbb98c36941e"
+    }
+  ]
+}
