@@ -50,18 +50,12 @@ for _legal in LICENSE THIRD_PARTY_NOTICES.md; do
     EXTRA_PROJECT+=(--project-file "${_legal}")
   fi
 done
-# Game-owned C that CMakeLists.txt compiles into the runtime — mod activation
+# Game-owned C that CMakeLists.txt compiles into the runtime - mod activation
 # plugins live here (CODEGEN_SETUP_SOURCES "src/<game>_mods.c"). Leaving this
 # out ships a CMakeLists that references a file the zip does not contain, so
 # the build dies at configure with "Cannot find source file".
 if [[ -d "${ROOT}/src" ]]; then
   EXTRA_PROJECT+=(--project-dir src)
-fi
-# Preloaded mod packages (mods/preloaded/packages/<id>). The activation plugin
-# above is compiled in, but selects itself through these marker files; without
-# them the mod is built and never enabled.
-if [[ -d "${ROOT}/mods" ]]; then
-  EXTRA_PROJECT+=(--project-dir mods)
 fi
 # Desktop/app icon sources. CMakeLists.txt passes APP_ICON
 # "${CMAKE_CURRENT_SOURCE_DIR}/assets/psxrecomp.ico" unguarded, so a zip
@@ -71,6 +65,10 @@ fi
 if [[ -d "${ROOT}/assets" ]]; then
   EXTRA_PROJECT+=(--project-dir assets)
 fi
+if [[ -d "${ROOT}/launcher_assets" ]] && \
+   find "${ROOT}/launcher_assets" -type f -print -quit | grep -q .; then
+  EXTRA_PROJECT+=(--project-dir launcher_assets)
+fi
 # Generated symbol headers. Game-owned C in src/ includes these by relative
 # path ("../psx_symbols.h"), so they are compile inputs of the shipped tree even
 # though nothing in CMakeLists.txt names them.
@@ -79,11 +77,6 @@ for _sym in psx_symbols.h psx_symbols_overlays.h; do
     EXTRA_PROJECT+=(--project-file "${_sym}")
   fi
 done
-
-if [[ -d "${ROOT}/launcher_assets" ]] &&
-   find "${ROOT}/launcher_assets" -type f -print -quit | grep -q .; then
-  EXTRA_PROJECT+=(--project-dir launcher_assets)
-fi
 
 cd "${ROOT}"
 exec bash "${PACKAGER}" \
@@ -96,19 +89,15 @@ exec bash "${PACKAGER}" \
   --display-name "Pro Pinball: Big Race USA" \
   --recompiler-build "${RECOMPILER_BUILD}" \
   --version-env RELEASE_VERSION \
-  --disc-hint "Pro Pinball: Big Race USA owned disc" \
+  --disc-hint "your legally owned Pro Pinball: Big Race USA (USA) disc" \
   --bios-hint "your own SCPH-1001 (USA) BIOS dump (524288 bytes; SHA-256 71af94d1e47a68c11e8fdb9f8368040601514a42a5a399cda48c7d3bff1e99d3)" \
   --runtime-dir mods \
-  --project-file project-manifest.toml \
-  --project-file disc_set.json \
-  --project-dir identity \
   --project-file CMakeLists.txt \
+  --project-file project-manifest.toml \
   --project-file game.toml \
   --project-file VERSION \
   --project-file codegen_setup.c \
   --project-file codegen_setup.h \
   --project-file README.md \
-  --project-file LICENSE \
-  --project-file THIRD_PARTY_NOTICES.md \
   --project-dir seeds \
   "${EXTRA_PROJECT[@]}"

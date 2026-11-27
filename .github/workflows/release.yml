@@ -162,6 +162,7 @@ jobs:
       shell: bash
       run: |
         git config --global core.autocrlf false
+        git config --global core.longpaths true
     - name: Checkout
       uses: actions/checkout@v4
       with:
@@ -524,7 +525,7 @@ jobs:
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
         if ! git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
-          git tag -a "${TAG}" -m "rival-schools-recomp ${TAG}"
+          git tag -a "${TAG}" -m "pro-pinball-big-race-recomp ${TAG}"
         fi
         if ! git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
           git push origin "refs/tags/${TAG}"

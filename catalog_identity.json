@@ -14,16 +14,16 @@
   },
   "rom_identity": {
     "cue_name": "Pro Pinball - Big Race USA (USA).cue",
-    "bin_name": "Pro Pinball - Big Race USA (USA).bin",
+    "bin_name": "Pro Pinball - Big Race USA (USA) (Track 1).bin",
     "track_counts": [
       40
     ],
     "require_cue": true,
     "data_track": {
-      "size": 504572208,
-      "md5": "d54d1e223ce32d9c44fb306dac5ccc08",
-      "sha1": "f5eb79691f556042b12692896c99974a95b7fa9d",
-      "crc32": "c94ca63f"
+      "size": 102076800,
+      "md5": "270cfffaeb3ef0ac3389937c1fa17f80",
+      "sha1": "ea1c10b97c25666bd6b0e40d831ffe640e35478a",
+      "crc32": "f4469fe6"
     },
     "disc_fp": "6efe185986f992457676a1f015bc1efe9f0651bf89c1b8e83d36dbb98c36941e"
   },

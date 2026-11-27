@@ -82,7 +82,11 @@ starvation_dump.jsonl
 !/catalog_identity.json
 !/disc_probe.json
 
-!/disc_set.json
-/.local-context/
 # Local release-gate receipts (regenerate per run; never ship)
 /_gate/
+
+# Kit metadata kept trackable (multi-disc probes, recomp.fyi, RetComM packet)
+!/disc_probe.*.json
+!/disc_set.json
+!/.recomp.json
+!/retcomm-packet.json

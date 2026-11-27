@@ -7,9 +7,9 @@
 
 static const PsxrecompCodegenHostConfig kCodegenConfig = {
     .display_name = "Pro Pinball: Big Race USA",
-    .project_root_env = "PRO_PINBALL_BIG_RACE_PROJECT_ROOT",
-    .build_dir_env = "PRO_PINBALL_BIG_RACE_BUILD_DIR",
-    .force_setup_env = "PRO_PINBALL_BIG_RACE_FORCE_SETUP",
+    .project_root_env = "PRO_PINBALL_BIG_RACE_USA_PROJECT_ROOT",
+    .build_dir_env = "PRO_PINBALL_BIG_RACE_USA_BUILD_DIR",
+    .force_setup_env = "PRO_PINBALL_BIG_RACE_USA_FORCE_SETUP",
     .psxrecomp_cli_relpath = "psxrecomp/psxrecomp_cli.py",
     .seed_cfg_relpath = "game.toml",
     .game_toml_relpath = "game.toml",
@@ -42,3 +42,4 @@ void psx_game_codegen_relaunch_or_exit(const char* disc_path) {
 void psx_game_codegen_forward_if_built(int argc, char** argv) {
     psxrecomp_codegen_host_forward_if_built(&kCodegenConfig, argc, argv);
 }
+
